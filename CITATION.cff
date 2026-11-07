@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "sbp-closure-optimizer: optimization-driven search for stable high-order summation-by-parts boundary closures"
+authors:
+  - family-names: Bay
+    given-names: Yong Yi
+version: 0.1.0
+date-released: 2026-11-07
+license: MIT
+repository-code: "https://github.com/bay-yearick-lab/sbp-closure-optimizer"
+keywords:
+  - summation-by-parts
+  - high-order finite difference
+  - boundary closures
+  - numerical stability
+  - symbolic computation
+  - code generation
+  - optimization
+  - compressible Euler equations
