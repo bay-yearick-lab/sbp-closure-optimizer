@@ -1,0 +1,13 @@
+family,stage,size,time_ms
+"SBP(4,3) restricted",exact family solve,21,1.48
+"SBP(4,3) restricted",candidate objective evaluation,3,0.025
+"SBP(4,3) restricted",full candidate verification,3,2.75
+"SBP(4,3) restricted","search, per start (mean of 8)",3,756
+"SBP(6,5) restricted",exact family solve,43,7.31
+"SBP(6,5) restricted",candidate objective evaluation,4,0.031
+"SBP(6,5) restricted",full candidate verification,4,2.85
+"SBP(6,5) restricted","search, per start (mean of 8)",4,2027
+"SBP(8,7) restricted",exact family solve,73,45.13
+"SBP(8,7) restricted",candidate objective evaluation,5,0.045
+"SBP(8,7) restricted",full candidate verification,5,5.85
+"SBP(4,3) restricted",interpret generated Fortran block,701,12.87
