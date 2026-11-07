@@ -1,0 +1,94 @@
+
+L(l00, l10, l11, l20, l21, l22, l30, l31, l32, l33)
+:= matrix([l00,   0,   0,   0,   0,   0,   0,   0,   0,   0],
+	      [l10, l11,   0,   0,   0,   0,   0,   0,   0,   0],
+          [l20, l21, l22,   0,   0,   0,   0,   0,   0,   0],
+	      [l30, l31, l32, l33,   0,   0,   0,   0,   0,   0],
+	      [  0,   0,   0,   0,   1,   0,   0,   0,   0,   0],
+	      [  0,   0,   0,   0,   0,   1,   0,   0,   0,   0],
+	      [  0,   0,   0,   0,   0,   0, l33,   0,   0,   0],
+	      [  0,   0,   0,   0,   0,   0, l32, l22,   0,   0],
+	      [  0,   0,   0,   0,   0,   0, l31, l21, l11,   0],
+	      [  0,   0,   0,   0,   0,   0, l30, l20, l10, l00]);
+
+a : 8.0/12.0;
+b : -1.0/12.0;
+
+Q(q01, q02, q03, q12, q13, q23)
+:= matrix([-1/2,  q01, q02, q03,   0,   0,    0,    0,   0,    0],
+	      [-q01,    0, q12, q13,   0,   0,    0,    0,   0,    0],
+          [-q02, -q12,   0, q23,   b,   0,    0,    0,   0,    0],
+	      [-q03, -q13, -q23,  0,   a,   b,    0,    0,   0,    0],
+	      [  0,     0,  -b,  -a,   0,   a,    b,    0,   0,    0],
+	      [  0,     0,   0,  -b,  -a,   0,    a,    b,   0,    0],
+	      [  0,     0,   0,   0,  -b,  -a,    0,  q23, q13,  q03],
+	      [  0,     0,   0,   0,   0,  -b, -q23,    0, q12,  q02],
+	      [  0,     0,   0,   0,   0,   0, -q13, -q12,   0,  q01],
+	      [  0,     0,   0,   0,   0,   0, -q03, -q02, -q01, 1/2]);
+
+H(l00, l10, l11, l20, l21, l22, l30, l31, l32, l33)
+:= L(l00, l10, l11, l20, l21, l22, l30, l31, l32, l33).
+transpose(L(l00, l10, l11, l20, l21, l22, l30, l31, l32, l33));
+
+x: transpose(matrix([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]));
+
+D1(l00, l10, l11, l20, l21, l22, l30, l31, l32, l33, q01, q02, q03, q12, q13, q23)
+:= invert(H(l00, l10, l11, l20, l21, l22, l30, l31, l32, l33)) . Q(q01, q02, q03, q12, q13, q23);
+
+QA(q01, q02, q03, q12, q13, q23)
+:= 1/2 * (Q(q01, q02, q03, q12, q13, q23) - transpose(Q(q01, q02, q03, q12, q13, q23)));
+
+QS
+: 1/2 * (Q(q01, q02, q03, q12, q13, q23) + transpose(Q(q01, q02, q03, q12, q13, q23)));
+
+print(QS);
+
+k : 0;
+e0 : QA(q01, q02, q03, q12, q13, q23) . x^k -
+k * H(l00, l10, l11, l20, l21, l22, l30, l31, l32, l33) . x^(k-1) + QS . x^k;
+k : 1;
+e1 : QA(q01, q02, q03, q12, q13, q23) . x^k -
+k * H(l00, l10, l11, l20, l21, l22, l30, l31, l32, l33) . x^(k-1) + QS . x^k;
+k : 2;
+e2 : QA(q01, q02, q03, q12, q13, q23) . x^k -
+k * H(l00, l10, l11, l20, l21, l22, l30, l31, l32, l33) . x^(k-1) + QS . x^k;
+k : 3;
+e3 : QA(q01, q02, q03, q12, q13, q23) . x^k -
+k * H(l00, l10, l11, l20, l21, l22, l30, l31, l32, l33) . x^(k-1) + QS . x^k;
+
+/*
+c1 : -0.5 + q01 + q02 + q03;
+c2 : -q01 + q12 + q13;
+c3 : -q02 - q12 + q23 + b;
+c4 : -q03 -q13 -q23 + a + b;
+constraints : [c1, c2, c3, c4];
+*/
+
+e : append(e0[1], e0[2], e0[3], e0[4],
+	       e1[1], e1[2], e1[3], e1[4],
+           e2[1], e2[2], e2[3], e2[4],
+           e3[1], e3[2], e3[3], e3[4]);
+
+
+eqns : [e[1] , e[2] , e[3] , e[4] ,
+        e[5] , e[6] , e[7] , e[8] ,
+        e[9] , e[10], e[11], e[12],
+        e[13], e[14], e[15], e[16]];
+
+x1 : eliminate(eqns,[q01]); print("q01 eliminated");
+x2 : eliminate(x1, [q02]); print("q02 eliminated");
+x3 : eliminate(x2, [q03]); print("q03 eliminated");
+x4 : eliminate(x3, [q12]); print("q12 eliminated");
+x5 : eliminate(x4, [q13]); print("q13 eliminated");
+x6 : eliminate(x5, [q23]); print("q23 eliminated");
+x7 : eliminate(x6, [l33]); print("l33 eliminated");
+x8 : eliminate(x7, [l32]); print("l32 eliminated");
+x9 : eliminate(x8, [l31]); print("l31 eliminated");
+x10 : eliminate(x9, [l30]); print("l30 eliminated");
+
+
+/*
+sol : solve(eqns, [l00, l10, l11, l20, l21, l22, l30, l31, l32, l33, q01, q02, q03, q12, q13, q23]);
+
+print(sol);
+*/
