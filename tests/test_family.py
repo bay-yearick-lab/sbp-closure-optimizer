@@ -16,8 +16,14 @@ def test_free_parameter_count(p, form, free):
                                          ("sbp65_full", 3, "full"), ("sbp65_restricted", 3, "restricted"),
                                          ("sbp87_full", 4, "full")])
 def test_symbolic_closures_lie_in_linear_family(name, p, form):
-    _, mismatch = build_family(p, form).coordinates(load_closure(name))
-    assert mismatch < 1e-10
+    fam = build_family(p, form)
+    cl = load_closure(name)
+    _, mismatch = fam.coordinates(cl)
+    # The fit residual is absolute, so measure it against the size of the closure's
+    # coefficients: sbp65_restricted has entries up to ~260, where 1e-10 absolute is
+    # ~4e-13 relative, i.e. round-off. All closures fit to ~1e-13 relative.
+    z = np.array([cl.Q0[i, j] if k == "q" else cl.H0[i, j] for k, i, j in fam.unknowns])
+    assert mismatch / np.abs(z).max() < 1e-12
 
 
 @pytest.mark.parametrize("p", [2, 3, 4])
