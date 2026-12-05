@@ -11,8 +11,6 @@
 
 Yong Yi Bay
 
-*Research code developed at Los Alamos National Laboratory (CCS-2), August–October 2018; released 2026.*
-
 Optimization-driven search for stable high-order summation-by-parts (SBP) boundary closures. A symbolic generator (Mathematica, Maxima) solves the SBP and boundary-accuracy conditions with the remaining coefficients left as free parameters and emits them as a Fortran subroutine. A nonlinear optimizer then searches the free parameters for closures that keep the compressible Euler equations stable. The search returned **105 stable SBP(4,3) closures and 6 stable SBP(6,5) closures**, run to t = 1000 on grids up to 401 x 201. The generator covers SBP(4,3), SBP(6,5) and SBP(8,7).
 
 High-order finite differences lose stability at the boundary: an SBP operator D<sub>1</sub> = H<sup>-1</sup>Q fixes the interior stencil but leaves the boundary block underdetermined, and most members of that family blow up on nonlinear problems. The closures here use a restricted norm, which makes strong (injection) boundary conditions energy-stable without SAT penalty terms, artificial dissipation or filtering, and the free parameters are tuned by search rather than chosen by hand.
